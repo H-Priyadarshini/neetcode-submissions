@@ -1,0 +1,17 @@
+class Solution {
+public:
+    int rob(vector<int>& nums) {
+        vector<int>dp(nums.size());
+        if(nums.size()==1) return nums[0];
+        else if(nums.size()==2) return max(nums[0],nums[1]);
+        dp[0]=nums[0],dp[1]=max(nums[0],nums[1]);
+        for(int i=2;i<nums.size()-1;i++)
+         dp[i]=max(dp[i-1],dp[i-2]+nums[i]);
+         int m1=dp[nums.size()-2];
+        dp[1]=nums[1],dp[2]=max(nums[1],nums[2]);
+        for(int i=3;i<nums.size();i++)
+           dp[i]=max(dp[i-1],dp[i-2]+nums[i]);
+        int m2=dp[nums.size()-1];
+        return max(m1,m2);
+    }
+};
